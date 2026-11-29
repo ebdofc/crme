@@ -1,0 +1,28 @@
+/* CRME — identidade visual compartilhada */
+:root {
+ --crme-primary:#465536; --crme-hover:#354329;
+ --crme-text:#292d27; --crme-title:#343b31; --crme-muted:#626b5d;
+ --crme-border:#d5d8d2; --crme-input-border:#c9cec4;
+ --crme-surface:#f7f8f5; --crme-surface-hover:#eef0eb;
+ --crme-focus:#68765d; --crme-input-height:40px; --crme-button-height:36px;
+}
+[hidden]:not([hidden="until-found"]){display:none!important}
+body{font-family:Arial,sans-serif;color:var(--crme-text)}
+:where(.main-content) :where(input:not([type]),input[type=text],input[type=search],input[type=number],input[type=date],input[type=datetime-local],input[type=time],input[type=email],input[type=url],input[type=password],select,textarea){
+ min-width:0;max-width:100%;min-height:var(--crme-input-height);padding:9px 10px;
+ border:1px solid var(--crme-input-border);border-radius:0;background:#fff;color:var(--crme-text);
+ font:400 14px/1.5 Arial,sans-serif;box-sizing:border-box;box-shadow:none;
+}
+:where(.main-content) :where(input,select,textarea):focus-visible{outline:1px solid var(--crme-focus);outline-offset:0}
+:where(.main-content) :where(input,textarea)::placeholder{color:var(--crme-muted);opacity:1}
+:where(.main-content) :where(input,select,textarea):disabled{background:#f0f2ed;color:var(--crme-muted);cursor:not-allowed}
+:where(.main-content) :where(input[type=checkbox],input[type=radio]){accent-color:var(--crme-primary)}
+:where(.main-content) :where(button):not(.ql-toolbar button){font-family:inherit;border-radius:0}
+:where(button,a,summary):focus-visible{outline:2px solid var(--crme-focus);outline-offset:2px}
+:where(button):disabled{cursor:not-allowed}
+:where(.main-content) :where(textarea){resize:vertical}
+.crme-button{min-height:var(--crme-button-height);padding:8px 13px;border:1px solid var(--crme-primary);border-radius:0;background:var(--crme-primary);color:white;font:400 13px Arial,sans-serif;cursor:pointer}
+.crme-button:hover:not(:disabled){background:var(--crme-hover)}
+.crme-button-secondary{background:#fff;color:#495343;border-color:var(--crme-input-border)}
+.crme-button-secondary:hover:not(:disabled){background:var(--crme-surface-hover)}
+.crme-button:disabled{opacity:.6}
