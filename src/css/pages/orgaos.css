@@ -251,7 +251,7 @@
     padding: 8px 13px;
     border: 1px solid #59664e;
     border-radius: 0;
-    background: #46543d;
+    background: var(--crme-primary, #465536);
     color: #fff;
     font-family: inherit;
     font-size: 13px;
@@ -270,7 +270,7 @@
 }
 
 .organ-submit-button:hover {
-    background: #394632;
+    background: var(--crme-hover, #354329);
 }
 
 .organ-remove-button:hover {
@@ -350,7 +350,7 @@
     padding: 12px 14px;
     background: #f7f8f5;
     border: 1px solid #d5d8d2;
-    border-radius: 6px;
+    border-radius: 0;
 }
 
 .organ-integrante-nome {
@@ -598,3 +598,9 @@
 .organ-operation-button[aria-expanded="true"] .organ-icon:last-child { transform:rotate(90deg); }
 .organ-operation-panel { padding:12px; border:1px solid #d5d5d5; border-top:0; }
 .organ-operation-panel[hidden] { display:none !important; }
+
+.organ-integrante{border-radius:0}
+.organ-admin-buttons{flex-direction:column;gap:0;border:1px solid var(--crme-border)}
+.organ-admin-buttons .organ-admin-button{flex:0 0 auto;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--crme-border);border-radius:0;background:#fff;color:var(--crme-primary);text-align:left}
+.organ-admin-buttons .organ-admin-button:last-child{border-bottom:0}
+.organ-admin-buttons .organ-admin-button:hover:not(:disabled){background:var(--crme-surface-hover)}
