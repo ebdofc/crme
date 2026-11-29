@@ -5,8 +5,8 @@
 ======================================== */
 
 .cpo-page {
-    --cpo-primary: #46543d;
-    --cpo-primary-hover: #394632;
+    --cpo-primary: var(--crme-primary, #465536);
+    --cpo-primary-hover: var(--crme-hover, #354329);
     --cpo-title: #343b31;
     --cpo-text: #292d27;
     --cpo-muted: #73786f;
@@ -633,7 +633,7 @@
 }
 
 .cpo-table th {
-    background: #405238;
+    background: var(--crme-primary, #465536);
     color: #fff;
     font-size: 12px;
     font-weight: 600;
@@ -921,8 +921,8 @@
 
 .cpo-dialog {
     /* O modal fica fora de .cpo-page no HTML e não herda suas variáveis. */
-    --cpo-primary: #46543d;
-    --cpo-primary-hover: #394632;
+    --cpo-primary: var(--crme-primary, #465536);
+    --cpo-primary-hover: var(--crme-hover, #354329);
     --cpo-input-border: #c9cec4;
     --cpo-surface-hover: #eef0eb;
     width: min(480px, calc(100% - 32px));
