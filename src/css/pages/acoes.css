@@ -1,391 +1,67 @@
-
-/* Opções de ações administrativas */
-
-#acoes-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.acao-item {
-    padding: 20px;
-    border: 1px solid #d5d5d5;
-    background: #fff;
-    color: #333;
-    cursor: pointer;
-    text-align: left;
-    font-family: inherit;
-    font-size: 15px;
-    transition: background 0.2s, border-color 0.2s;
-}
-
-.acao-item:hover,
-.acao-item.active {
-    background: #e8ebdf;
-    border-color: #596747;
-}
-
-.acao-item.active {
-    border-left: 4px solid #596747;
-    font-weight: 700;
-}
-
-/* Área do formulário */
-
-#acao-form {
-    max-width: 850px;
-    margin-top: 30px;
-}
-
-#acao-form > h2 {
-    font-size: 20px;
-    margin-bottom: 10px;
-    color: #333;
-}
-
-#acao-form > p {
-    margin-bottom: 20px;
-    color: #666;
-    line-height: 1.6;
-}
-
-/* Formulário */
-
-#form-acao {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-#form-acao label {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    color: #444;
-}
-
-#form-acao input,
-#form-acao textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    background: #fff;
-    color: #333;
-    font-family: inherit;
-    font-size: 14px;
-    box-sizing: border-box;
-}
-
-#form-acao input:focus,
-#form-acao textarea:focus {
-    outline: none;
-    border-color: #596747;
-}
-
-#form-acao textarea {
-    resize: vertical;
-    min-height: 110px;
-}
-
-.acao-search {
-    display: flex;
-    gap: 10px;
-}
-
-.acao-search input {
-    flex: 1;
-    min-width: 0;
-}
-
-/* Botões */
-
-#form-acao button {
-    padding: 12px 20px;
-    border: none;
-    background: #596747;
-    color: #fff;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 14px;
-}
-
-#form-acao button:hover:not(:disabled) {
-    background: #465438;
-}
-
-#form-acao button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.acao-submit {
-    align-self: flex-start;
-    margin-top: 12px;
-}
-
-/* Resultado da consulta */
-
-#militar-resultado {
-    margin-top: 12px;
-}
-
-.acao-mensagem {
-    padding: 14px 16px;
-    border: 1px solid #d5d5d5;
-    background: #fff;
-    color: #555;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.acao-mensagem.erro {
-    border-left: 4px solid #bd3838;
-    color: #8c2929;
-}
-
-.acao-mensagem.sucesso {
-    border-left: 4px solid #38834b;
-    color: #365b35;
-}
-
-.acao-mensagem.aviso {
-    border-left: 4px solid #d5a500;
-    color: #80652d;
-}
-
-/* Ficha do militar */
-
-.militar-identificado {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.profile-header {
-    padding: 24px;
-    background: #fff;
-    border: 1px solid #d5d5d5;
-    border-top: 4px solid #596747;
-}
-
-.profile-label {
-    display: block;
-    margin-bottom: 12px;
-    color: #777;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.profile-name {
-    margin: 0 0 16px;
-    font-size: 24px;
-    color: #333;
-    overflow-wrap: anywhere;
-}
-
-.profile-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.rank-badge,
-.status-badge {
-    display: inline-block;
-    padding: 6px 10px;
-    font-size: 12px;
-    font-weight: 700;
-    border: 1px solid #d5d5d5;
-}
-
-.rank-badge {
-    background: #e8ebdf;
-    color: #465438;
-    border-color: #cbd2bf;
-}
-
-.status-ativo {
-    background: #e5eee2;
-    color: #365b35;
-    border-color: #c8d8c3;
-}
-
-.status-afastado {
-    background: #f4eddc;
-    color: #80652d;
-    border-color: #e3d5b4;
-}
-
-.status-desligado {
-    background: #eee7ef;
-    color: #65466b;
-    border-color: #d8c8dc;
-}
-
-/* Identificação militar */
-
-.profile-identification,
-.acao-details {
-    padding: 22px 24px;
-    background: #fff;
-    border: 1px solid #d5d5d5;
-}
-
-.profile-identification h3,
-.acao-details h3 {
-    margin: 0 0 20px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #d5d5d5;
-    font-size: 17px;
-    color: #333;
-}
-
-.profile-data-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.profile-data {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.profile-data-label {
-    color: #777;
-    font-size: 12px;
-    text-transform: uppercase;
-    font-weight: 600;
-}
-
-.profile-data-value {
-    color: #333;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-/* Detalhes da ação */
-
-.acao-details {
-    border-top: 3px solid #596747;
-}
-
-.acao-details p {
-    margin: 8px 0;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.acao-details label {
-    margin-top: 22px;
-    margin-bottom: 10px;
-}
-
-.acao-details .acao-submit {
-    display: block;
-}
-
-/* Transição de patente */
-
-.rank-transition {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin: 12px 0;
-}
-
-.rank-transition-old,
-.rank-transition-new {
-    font-size: 15px;
-    font-weight: 700;
-    color: #222;
-}
-
-.rank-transition-arrow {
-    color: #596747;
-    font-size: 28px;
-    font-weight: 900;
-    line-height: 1;
-}
-
-/* Advertências */
-
-.advertencia-contador {
-    display: inline-block;
-    padding: 8px 12px;
-    background: #f4eddc;
-    border: 1px solid #e3d5b4;
-    color: #80652d;
-    font-size: 14px;
-    font-weight: 700;
-}
-
-.acao-alerta {
-    padding: 14px;
-    margin-top: 15px;
-    background: #f4eddc;
-    border-left: 4px solid #d5a500;
-    color: #80652d;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* Responsividade */
-
-@media (max-width: 768px) {
-    #acoes-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
-    .acao-search {
-        flex-direction: column;
-    }
-
-    .acao-search button {
-        width: 100%;
-    }
-
-    .profile-header,
-    .profile-identification,
-    .acao-details {
-        padding: 18px;
-    }
-
-    .profile-name {
-        font-size: 20px;
-    }
-
-    .profile-data-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .rank-transition {
-        gap: 8px;
-    }
-
-    .rank-transition-old,
-    .rank-transition-new {
-        font-size: 13px;
-    }
-
-    .rank-transition-arrow {
-        font-size: 25px;
-    }
-}
-
-@media (max-width: 500px) {
-    #acoes-list {
-        grid-template-columns: 1fr;
-    }
-
-    .acao-submit {
-        width: 100%;
-    }
+/* Ações administrativas — padrão institucional CRME */
+#acoes-list[hidden],#acao-form[hidden]{display:none!important}
+#acoes-list{display:flex;flex-direction:column;border:1px solid #d5d8d2;margin:24px 0}
+.acao-item{display:flex;align-items:center;gap:14px;width:100%;min-width:0;padding:14px 16px;border:0;border-bottom:1px solid #d5d8d2;border-radius:0;background:#fff;color:#465536;font:inherit;text-align:left;cursor:pointer}
+.acao-item:last-child{border-bottom:0}
+.acao-item:hover:not(:disabled),.acao-item.active{background:#e8ebdf}
+.acao-item:disabled{opacity:.6;cursor:not-allowed}
+.acao-icon{width:22px;height:22px;flex:0 0 22px}
+.acao-item-text{flex:1;min-width:0}
+.acao-item strong{display:block;font-size:14px;font-weight:600}
+.acao-item small{display:block;color:#626b5d;font-size:12px;margin-top:5px;line-height:1.5}
+.acao-chevron{font-size:23px;margin-left:auto}
+#acao-form{width:100%;min-width:0;max-width:850px;margin:20px 0}
+#acao-form > h2{font-size:18px;color:#343b31;font-weight:600;margin:16px 0 12px;border-bottom:1px solid #d5d8d2;padding-bottom:12px}
+#acao-form > p{color:#626b5d;font-size:14px;line-height:1.5;margin:0 0 18px}
+#form-acao{display:flex;flex-direction:column;gap:12px;min-width:0}
+#form-acao label{display:block;font-size:13px;font-weight:600;color:#555d50}
+#form-acao input,#form-acao textarea{display:block;width:100%;min-width:0;max-width:100%;min-height:40px;padding:9px 10px;background:#fff;border:1px solid #c9cec4;border-radius:0;color:#292d27;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;box-sizing:border-box;box-shadow:none}
+#form-acao input:focus,#form-acao textarea:focus{outline:1px solid #68765d;border-color:#68765d;box-shadow:none}
+#form-acao input::placeholder,#form-acao textarea::placeholder{color:#73786f;opacity:1}
+#form-acao input:disabled,#form-acao textarea:disabled{background:#f0f2ed;color:#73786f;cursor:not-allowed}
+#form-acao textarea{resize:vertical;min-height:110px}
+.acao-search{display:flex;gap:8px;align-items:stretch}
+.acao-search input{flex:1;min-width:0}
+#form-acao button,.acao-voltar{min-height:36px;padding:8px 13px;border:1px solid #465536;border-radius:0;background:#465536;color:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+#form-acao button:hover:not(:disabled){background:#354329}
+.acao-voltar{background:#fff;color:#495343;border-color:#c9cec4}
+.acao-voltar:hover:not(:disabled){background:#eef0eb}
+#form-acao button:disabled,.acao-voltar:disabled{opacity:.6;cursor:not-allowed}
+.acao-item:focus-visible,.acao-voltar:focus-visible,#form-acao button:focus-visible{outline:2px solid #465536;outline-offset:2px}
+.acao-submit{margin-top:12px}
+#militar-resultado{min-width:0}
+.acao-mensagem{padding:12px 14px;margin:8px 0;border:1px solid #d5d8d2;background:#f7f8f5;color:#555d50;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.acao-mensagem.erro{border-left:3px solid #bd3838;color:#8c2929}
+.acao-mensagem.sucesso{border-left:3px solid #38834b;color:#365b35}
+.acao-mensagem.aviso{border-left:3px solid #b58b23;color:#80652d}
+.militar-identificado{display:flex;flex-direction:column;gap:12px}
+.profile-header,.profile-identification,.acao-details{padding:18px;background:#fff;border:1px solid #d5d8d2;min-width:0}
+.profile-header{background:#f7f8f5}
+.profile-label{display:block;margin-bottom:8px;color:#73786f;font-size:12px;font-weight:600}
+.profile-header .profile-name{margin:0 0 12px;padding:0;border:0;font-size:18px;font-weight:600;color:#343b31;overflow-wrap:anywhere}
+.profile-badges{display:flex;flex-wrap:wrap;gap:8px}
+.rank-badge,.status-badge{display:inline-block;padding:5px 8px;font-size:12px;font-weight:600;border:1px solid #d5d8d2}
+.rank-badge{background:#eef0eb;color:#465536}
+.status-ativo{background:#e5eee2;color:#365b35;border-color:#c8d8c3}
+.status-afastado{background:#f4eddc;color:#80652d;border-color:#e3d5b4}
+.status-desligado{background:#eee7ef;color:#65466b;border-color:#d8c8dc}
+.profile-identification h3,.acao-details h3{margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #d5d8d2;font-size:15px;font-weight:600;color:#343b31}
+.profile-data-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.profile-data{display:flex;flex-direction:column;gap:7px;min-width:0}
+.profile-data-label{color:#73786f;font-size:13px}
+.profile-data-value{color:#292d27;font-size:14px;overflow-wrap:anywhere}
+.acao-details p{margin:8px 0;font-size:14px;line-height:1.5;color:#555d50}
+.acao-details label{margin:18px 0 7px}
+.acao-details .acao-submit{display:block}
+.rank-transition{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px;background:#f7f8f5;border:1px solid #d5d8d2;margin:12px 0}
+.rank-transition-old,.rank-transition-new{font-size:14px;font-weight:600;color:#343b31}
+.rank-transition-arrow{color:#465536;font-size:20px;line-height:1}
+.advertencia-contador{display:inline-block;padding:7px 10px;background:#f4eddc;border:1px solid #e3d5b4;color:#80652d;font-size:13px;font-weight:600}
+.acao-alerta{padding:12px;margin-top:12px;background:#f4eddc;border-left:3px solid #b58b23;color:#80652d;font-size:14px;line-height:1.5}
+@media(max-width:600px){
+ .acao-item{padding:12px;gap:10px}
+ .acao-search{flex-direction:column}
+ .acao-search button,.acao-submit{width:100%}
+ .profile-header,.profile-identification,.acao-details{padding:14px}
+ .profile-data-grid{grid-template-columns:1fr;gap:12px}
 }
