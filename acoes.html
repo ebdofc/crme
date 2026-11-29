@@ -51,23 +51,25 @@
                 dos militares, conforme as competências administrativas.
             </p>
 
-            <div id="acoes-list">
-
+            <div id="acoes-list" aria-label="Ações disponíveis">
                 <button type="button" class="acao-item" data-acao="promocao">
-                    Promoção
+                    <svg class="acao-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='m7 11 5-5 5 5M7 17l5-5 5 5'/></svg>
+                    <span class="acao-item-text"><strong>Promoção</strong><small>Registrar a promoção de um militar.</small></span>
+                    <span class="acao-chevron" aria-hidden="true">›</span>
                 </button>
-
                 <button type="button" class="acao-item" data-acao="rebaixamento">
-                    Rebaixamento
+                    <svg class="acao-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='m7 7 5 5 5-5M7 13l5 5 5-5'/></svg>
+                    <span class="acao-item-text"><strong>Rebaixamento</strong><small>Registrar o rebaixamento de um militar.</small></span>
+                    <span class="acao-chevron" aria-hidden="true">›</span>
                 </button>
-
                 <button type="button" class="acao-item" data-acao="advertencia">
-                    Advertência Escrita
+                    <svg class="acao-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M12 9v4m0 4h.01M10.3 4.5 2.8 18a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.5a2 2 0 0 0-3.4 0Z'/></svg>
+                    <span class="acao-item-text"><strong>Advertência Escrita</strong><small>Registrar uma ocorrência disciplinar.</small></span>
+                    <span class="acao-chevron" aria-hidden="true">›</span>
                 </button>
-
             </div>
 
-            <div id="acao-form"></div>
+            <div id="acao-form" hidden></div>
 
         </section>
 
