@@ -111,3 +111,6 @@
     #admin-pesquisa button,#admin-hist-pesquisa button,#admin-fun-pesquisa button {width:100%}
     .admin-mil-form > button[type="submit"]{width:100%;align-self:stretch}
 }
+
+.dashboard-section[id^="admin-"] .admin-navegacao button{background:#fff;color:#495343;border:1px solid var(--crme-input-border);border-radius:0}
+.dashboard-section[id^="admin-"] .admin-navegacao button:hover:not(:disabled){background:var(--crme-surface-hover)}
