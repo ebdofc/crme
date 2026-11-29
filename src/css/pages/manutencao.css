@@ -1,3 +1,4 @@
+@import "../components.css";
 body { margin: 0; font-family: Arial, sans-serif; background: #fff; color: #222; }
 .maintenance-container { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; padding: 32px 20px; }
 .maintenance-content { width: 100%; max-width: 620px; overflow-wrap: anywhere; }
