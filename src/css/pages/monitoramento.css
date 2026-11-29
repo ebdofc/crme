@@ -330,3 +330,9 @@
     }
 
 }
+
+.monitoring-summary-card{background:var(--crme-surface);padding:14px}
+.monitoring-summary-card strong{font-size:24px}
+.monitoring-search input:focus{outline:1px solid var(--crme-focus);border-color:var(--crme-focus)}
+.monitoring-search input{transition:none}
+.monitoring-users-header h2{font-size:15px}
