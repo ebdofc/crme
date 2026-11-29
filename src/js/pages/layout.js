@@ -31,7 +31,7 @@ function iconeLayout(tipo) {
 }
 function atualizarIconesMenu() {
     for (const link of document.querySelectorAll(".sidebar nav a")) {
-        const arquivo = new URL(link.href,location.href).pathname.split("/").pop();
+        const arquivo = new URL(link.href,location.href).pathname.split("/").filter(Boolean).pop()?.replace(/\.html$/i, "") + ".html";
         if (!ICONES_LAYOUT[arquivo] || link.querySelector(".crme-layout-icon")) continue;
         const nome = arquivo === "controle-patentes.html" ? "Controle de Efetivo" : link.textContent.trim();
         const span = document.createElement("span"); span.className = "crme-nav-label"; span.textContent = nome;
@@ -98,10 +98,8 @@ async function obterMensagemErro(error) {
 // ========================================
 
 function identificarPagina() {
-    const arquivo = window.location.pathname
-        .split("/")
-        .pop()
-        .toLowerCase();
+    const arquivo = (window.location.pathname.split("/").filter(Boolean).pop() || "index")
+        .toLowerCase().replace(/\.html$/, "") + ".html";
 
     return NOMES_PAGINAS[arquivo] ||
         document.title.replace("CRME | ", "") ||
