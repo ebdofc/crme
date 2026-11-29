@@ -166,12 +166,28 @@ acoesList.addEventListener("click", event => {
 
     botao.classList.add("active");
     carregarFormulario(acao);
+    acoesList.hidden = true;
+    acaoForm.hidden = false;
+    window.scrollTo({top:0,behavior:"instant"});
 });
 
 /* Formulário */
 
 function carregarFormulario(acao) {
     acaoForm.replaceChildren();
+    const voltar = criarElemento("button", "← Ações administrativas", "acao-voltar");
+    voltar.type = "button";
+    voltar.onclick = () => {
+        if (document.querySelector(".acao-item:disabled")) return;
+        versaoConsulta++;
+        acaoSelecionada = militarSelecionado = null;
+        acaoForm.replaceChildren();
+        acaoForm.hidden = true;
+        acoesList.hidden = false;
+        acoesList.querySelectorAll(".acao-item").forEach(item => item.classList.remove("active"));
+        window.scrollTo({top:0,behavior:"instant"});
+    };
+    acaoForm.append(voltar);
 
     acaoForm.appendChild(
         criarElemento("h2", acoes[acao].titulo)
@@ -233,6 +249,8 @@ function carregarFormulario(acao) {
         versaoConsulta++;
         militarSelecionado = null;
         resultado.replaceChildren();
+        botaoPesquisar.disabled = false;
+        botaoPesquisar.textContent = "Consultar militar";
     });
 
     formulario.addEventListener("submit", async event => {
@@ -266,6 +284,7 @@ function carregarFormulario(acao) {
         const militar = militarSelecionado;
         const acaoAtual = acao;
 
+        voltar.disabled = true;
         botaoRegistrar.disabled = true;
         botaoRegistrar.textContent = "Registrando...";
 
@@ -328,6 +347,7 @@ function carregarFormulario(acao) {
             botaoRegistrar.textContent = obterTextoBotao(acaoAtual);
 
         } finally {
+            voltar.disabled = false;
             campoId.disabled = false;
             botaoPesquisar.disabled = false;
 
