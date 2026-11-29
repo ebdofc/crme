@@ -105,13 +105,13 @@
     min-height: 36px;
     padding: 8px 13px;
     border: 1px solid #59664e;
-    background: #46543d;
+    background: var(--crme-primary, #465536);
     color: #fff;
     font-family: inherit;
     font-size: 13px;
     cursor: pointer;
 }
-.primary-button:hover { background: #394632; }
+.primary-button:hover { background: var(--crme-hover, #354329); }
 .primary-button:disabled,
 .secondary-button:disabled { opacity: .6; cursor: not-allowed; }
 .classes-list { display: flex; flex-direction: column; gap: 10px; }
@@ -211,3 +211,12 @@
     .validation-heading { flex-direction: column; }
     .validation-record .primary-button { align-self: stretch; }
 }
+
+.selection-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--crme-border)}
+.selection-card{width:100%;min-height:48px;padding:12px 14px;background:#fff;border:0;border-bottom:1px solid var(--crme-border);border-radius:0;justify-content:flex-start}
+.selection-card:last-child{border-bottom:0}
+.selection-card::after{content:"›";margin-left:auto;color:var(--crme-primary);font-size:22px;line-height:1}
+.selection-card-name{font-size:14px}
+.selection-card:hover{background:var(--crme-surface-hover)}
+.class-form textarea{min-height:110px}
+.back-button,.secondary-button{min-height:36px;border-radius:0}
