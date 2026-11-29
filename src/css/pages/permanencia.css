@@ -165,3 +165,5 @@
     #permanencia .permanencia-tabs button { padding: 12px 5px; }
     .permanencia-form button { width: 100%; }
 }
+
+#permanencia .permanencia-form textarea{min-height:110px}
