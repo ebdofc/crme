@@ -41,7 +41,7 @@
     flex: 0 0 auto;
     min-height: 36px;
     padding: 8px 13px;
-    background: #46543d;
+    background: var(--crme-primary, #465536);
     border: 1px solid #59664e;
     border-radius: 0;
     color: #fff;
@@ -51,7 +51,7 @@
     cursor: pointer;
 }
 
-.search-container button:hover:not(:disabled) { background: #394632; }
+.search-container button:hover:not(:disabled) { background: var(--crme-hover, #354329); }
 .search-container button:disabled { opacity: .6; cursor: not-allowed; }
 .search-container button:focus-visible,
 .search-result:focus-visible {
@@ -82,7 +82,7 @@
     background: #eef0eb;
     border-color: #89927f;
 }
-.search-result.selected { box-shadow: inset 3px 0 0 #46543d; }
+.search-result.selected { box-shadow: inset 3px 0 0 var(--crme-primary, #465536); }
 .search-result strong {
     display: block;
     margin-bottom: 5px;
@@ -148,12 +148,12 @@
 .rank-badge {
     background: #e8eee4;
     border-color: #b7c6ae;
-    color: #46543d;
+    color: var(--crme-primary, #465536);
 }
 .status-ativo {
     background: #e8eee4;
     border-color: #b7c6ae;
-    color: #46543d;
+    color: var(--crme-primary, #465536);
 }
 .status-afastado {
     background: #f5f1e3;
@@ -278,13 +278,13 @@
     font-weight: 600;
 }
 .rank-transition-arrow {
-    color: #46543d;
+    color: var(--crme-primary, #465536);
     font-size: 26px;
     font-weight: 600;
     line-height: 1;
 }
 .rank-transition-promotion .rank-transition-arrow,
-.rank-transition-demotion .rank-transition-arrow { color: #46543d; }
+.rank-transition-demotion .rank-transition-arrow { color: var(--crme-primary, #465536); }
 
 /* RESPONSIVIDADE */
 @media (max-width: 600px) {
@@ -310,3 +310,13 @@
         transition: none !important;
     }
 }
+
+.profile-header{background:var(--crme-surface);padding:18px}
+.profile-name{font-size:18px;margin-bottom:12px}
+.profile-identification{padding:18px;margin-top:12px}
+.profile-identification h3,.profile-history h3,.profile-header h3{font-size:15px}
+.profile-data-grid{gap:16px}
+.profile-data-label{font-size:13px;font-weight:400;margin-bottom:0}
+.profile-data-value{font-weight:400}
+.search-result.selected{box-shadow:none;border-left:3px solid var(--crme-primary)}
+@media(max-width:600px){.profile-header,.profile-identification{padding:14px}}
