@@ -65,3 +65,10 @@
  .profile-header,.profile-identification,.acao-details{padding:14px}
  .profile-data-grid{grid-template-columns:1fr;gap:12px}
 }
+
+.rank-badge,.status-badge{display:inline-flex;align-items:center;padding:5px 9px;border-radius:0;line-height:1.4}
+.rank-badge,.status-ativo{background:#e8eee4;border-color:#b7c6ae;color:var(--crme-primary)}
+.status-afastado{background:#f5f1e3;border-color:#d8cba5;color:#796735}
+.status-desligado{background:#f4eeec;border-color:#d4b6b0;color:#6b3c35}
+.profile-data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.profile-data-grid{grid-template-columns:1fr}}
