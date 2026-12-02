@@ -5,6 +5,31 @@ import { resolve } from 'node:path';
 export default defineConfig({
   plugins: [
     {
+      name: 'crme-initial-loading',
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html) {
+          if (!html.includes('/src/js/pages/layout.js')) return html;
+          return html.replace(/<head(?:\s[^>]*)?>/i, (head) => head + `
+    <style id="crme-initial-loading">
+      body { visibility: hidden; }
+      body:not([style*="visibility"])::before {
+        content: "Carregando CRME...";
+        visibility: visible;
+        position: fixed;
+        inset: 0;
+        z-index: 2147483646;
+        display: grid;
+        place-items: center;
+        background: #f7f8f5;
+        color: #465536;
+        font: 600 15px Arial, sans-serif;
+      }
+    </style>`);
+        },
+      },
+    },
+    {
       name: 'crme-favicon',
       transformIndexHtml() {
         return [{ tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' }, injectTo: 'head' }];
