@@ -562,9 +562,7 @@ function prepararPromocao(militar, detalhes) {
 function prepararRebaixamento(militar, detalhes) {
     const indice = patentes.indexOf(militar.patente);
 
-    const podeRebaixar =
-        indice >= 0 &&
-        (indice <= 7 || militar.patente === "Aspirante-a-Oficial");
+    const podeRebaixar = indice >= 0;
 
     if (!podeRebaixar) {
         adicionarMensagem(
