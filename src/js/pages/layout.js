@@ -3,6 +3,15 @@ import { supabase } from "../supabase.js";
 import { iniciarNotificacoes } from "./notificacoes.js";
 
 document.body.style.visibility = "hidden";
+const carregamentoCRME = document.createElement("div");
+carregamentoCRME.setAttribute("role", "status");
+carregamentoCRME.textContent = "Carregando CRME...";
+Object.assign(carregamentoCRME.style, {
+    visibility: "visible", position: "fixed", inset: "0",
+    zIndex: "2147483647", display: "grid", placeItems: "center",
+    background: "#f7f8f5", color: "#465536", font: "600 15px Arial, sans-serif"
+});
+document.body.append(carregamentoCRME);
 
 const ICONES_LAYOUT = {
     "dashboard.html": "M3 10l9-7 9 7v11h-6v-7H9v7H3z",
@@ -383,12 +392,14 @@ async function verificarLogin() {
     // CONSULTAR PATENTE
     // ========================================
 
-    const { data: militar, error: militarError } =
-        await supabase
-            .from("militares")
-            .select("patente")
-            .eq("discord_id", discordId)
-            .maybeSingle();
+    const [consultaPatente, consultaId, consultaPermanencia, consultaAdmin] =
+        await Promise.all([
+            supabase.from("militares").select("patente").eq("discord_id", discordId).maybeSingle(),
+            supabase.rpc("crme_militar_id"),
+            supabase.rpc("permanencia_pode_gerenciar"),
+            supabase.rpc("crme_eh_administrador")
+        ]);
+    const { data: militar, error: militarError } = consultaPatente;
 
     if (militarError) {
         console.error(
@@ -404,7 +415,7 @@ async function verificarLogin() {
     const linksAulas = document.querySelectorAll('.sidebar nav a[href="aulas.html"]');
     let podeAulas = false;
     try {
-        const { data: militarId, error: erroId } = await supabase.rpc("crme_militar_id");
+        const { data: militarId, error: erroId } = consultaId;
         if (erroId) throw erroId;
         if (militarId) {
             const { data: vinculos, error: erroVinculos } = await supabase
@@ -431,7 +442,7 @@ async function verificarLogin() {
         }
     }
 
-    const { data: podePermanencia } = await supabase.rpc("permanencia_pode_gerenciar");
+    const { data: podePermanencia } = consultaPermanencia;
     if (podePermanencia === true) {
         const nav = document.querySelector(".sidebar nav");
         if (nav && !nav.querySelector('a[href="permanencia.html"]')) {
@@ -442,7 +453,7 @@ async function verificarLogin() {
         }
     }
     const paginaAdmin = /^administracao(?:\.html)?$/i.test(location.pathname.split("/").pop());
-    const { data: admin, error: adminError } = await supabase.rpc("crme_eh_administrador");
+    const { data: admin, error: adminError } = consultaAdmin;
     if (paginaAdmin && (adminError || admin !== true)) {
         window.location.replace("dashboard.html");
         return;
@@ -458,6 +469,7 @@ async function verificarLogin() {
         }
     }
     atualizarIconesMenu();
+    carregamentoCRME.remove();
     document.body.style.visibility = "visible";
     iniciarVerificacaoManutencao();
     if (paginaAdmin) document.dispatchEvent(new CustomEvent("crme-admin-autorizado", { detail: { discordId } }));
